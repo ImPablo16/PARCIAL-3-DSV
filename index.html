@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eventos Panamá - Venta de Boletos</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Contenedor de notificaciones -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <div class="container">
+        <header>
+            <h1>Eventos Panamá</h1>
+            <h2>Venta de Boletos - Concierto Estadio Roberto Durán</h2>
+        </header>
+
+        <div class="content-wrapper">
+            <section class="form-section">
+                <h3>Registro de Venta</h3>
+                <form id="ventaForm">
+                    <div class="form-group">
+                        <label for="nombreCliente">Nombre del Cliente:</label>
+                        <input type="text" id="nombreCliente" required>
+                    </div>
+
+                    <div class="categorias">
+                        <div class="categoria">
+                            <h4>Puestos VIP</h4>
+                            <p class="precio">$50.00 c/u</p>
+                            <div class="cantidad-control">
+                                <button type="button" class="btn-cantidad" data-categoria="vip" data-accion="restar">-</button>
+                                <input type="number" id="cantidadVip" min="0" value="0">
+                                <button type="button" class="btn-cantidad" data-categoria="vip" data-accion="sumar">+</button>
+                            </div>
+                        </div>
+
+                        <div class="categoria">
+                            <h4>Puestos Butacas</h4>
+                            <p class="precio">$30.00 c/u</p>
+                            <div class="cantidad-control">
+                                <button type="button" class="btn-cantidad" data-categoria="butacas" data-accion="restar">-</button>
+                                <input type="number" id="cantidadButacas" min="0" value="0">
+                                <button type="button" class="btn-cantidad" data-categoria="butacas" data-accion="sumar">+</button>
+                            </div>
+                        </div>
+
+                        <div class="categoria">
+                            <h4>Puestos Generales</h4>
+                            <p class="precio">$15.00 c/u</p>
+                            <div class="cantidad-control">
+                                <button type="button" class="btn-cantidad" data-categoria="generales" data-accion="restar">-</button>
+                                <input type="number" id="cantidadGenerales" min="0" value="0">
+                                <button type="button" class="btn-cantidad" data-categoria="generales" data-accion="sumar">+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="total-venta">
+                        <h4>Total de esta venta: <span id="totalVenta">$0.00</span></h4>
+                    </div>
+
+                    <button type="submit" id="btnRegistrar" class="btn-primary">Registrar Venta</button>
+                </form>
+            </section>
+
+            <section class="resumen-section">
+                <h3>Resumen de Ventas</h3>
+                <div class="resumen-categorias">
+                    <div class="resumen-categoria">
+                        <h4>VIP</h4>
+                        <p>Cantidad: <span id="totalVip">0</span></p>
+                        <p>Total: $<span id="montoVip">0.00</span></p>
+                    </div>
+                    <div class="resumen-categoria">
+                        <h4>Butacas</h4>
+                        <p>Cantidad: <span id="totalButacas">0</span></p>
+                        <p>Total: $<span id="montoButacas">0.00</span></p>
+                    </div>
+                    <div class="resumen-categoria">
+                        <h4>Generales</h4>
+                        <p>Cantidad: <span id="totalGenerales">0</span></p>
+                        <p>Total: $<span id="montoGenerales">0.00</span></p>
+                    </div>
+                </div>
+
+                <div class="resumen-total">
+                    <h4>Resumen General</h4>
+                    <p>Total Boletos Vendidos: <span id="totalBoletos">0</span></p>
+                    <p>Monto Total Recaudado: $<span id="montoTotal">0.00</span></p>
+                </div>
+
+                <button id="btnLimpiar" class="btn-secondary">Limpiar Registros</button>
+            </section>
+        </div>
+    </div>
+
+    <!-- Modal de confirmación -->
+    <div id="confirmModal" class="modal">
+        <div class="modal-content">
+            <h3>Confirmar Acción</h3>
+            <p id="confirmMessage">¿Está seguro de que desea realizar esta acción?</p>
+            <div class="modal-buttons">
+                <button id="confirmCancel" class="btn-secondary">Cancelar</button>
+                <button id="confirmAccept" class="btn-primary">Aceptar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
